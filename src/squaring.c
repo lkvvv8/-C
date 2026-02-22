@@ -5,33 +5,45 @@ int input(int *a, int *n);
 void output(int *a, int n);
 void squaring(int *a, int n);
 
-int main()
-{
+int main() {
     int n, data[NMAX];
-    input(data, n);
-    squaring(data, n);
-    output(data, n);
+    int status = input(data, &n);
+
+    if (status == 1) {
+        squaring(data, n);
+        output(data, n);
+    } else {
+        printf("n/a");
+    }
 
     return 0;
 }
 
-int input(int *a, int *n)
-{
-    scanf("%d", n);
-    for(int *p = a; p - a < *n; p++)
-    {
-        scanf("%d", p);
+int input(int *a, int *n) {
+    int status = 1;
+
+    if (scanf("%d", n) != 1 || *n <= 0 || *n > NMAX)
+        status = 0;
+    else {
+        for (int *p = a; p - a < *n && status == 1; p++) {
+            if (scanf("%d", p) != 1)
+                status = 0;
+        }
+    }
+
+    return status;
+}
+
+void output(int *a, int n) {
+    for (int *p = a; p - a < n; p++) {
+        printf("%d", *p);
+        if (p - a < n - 1)
+            printf(" ");
     }
 }
 
-void output(int *a, int n)
-{
-    //NOTHING
+void squaring(int *a, int n) {
+    for (int *p = a; p - a < n; p++) {
+        *p = (*p) * (*p);
+    }
 }
-
-void squaring(int *a, int n)
-{
-    //NOTHING
-}
-
-
